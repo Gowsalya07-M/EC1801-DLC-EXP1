@@ -20,11 +20,42 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
-
+``` //gedit fun.v
+module fun (
+input wire A,
+input wire B,
+output wire F
+);
+assign F = (~A) | B ; // F = A' + B
+endmodule
+```
 
 
 ## TestBench Program
-
+```// gedit tb.v
+module tb;
+ reg A, B;
+ wire F;
+ // Instantiate the design under test (DUT)
+ fun uut (
+ .A(A),
+ .B(B),
+ .F(F)
+ );
+ initial begin
+ // ---- VCD dump setup ----
+ $dumpfile("fun.vcd"); // name of the VCD file to be generated
+ $dumpvars(0, tb); // dump all signals in this testbench hierarchy
+ // ---- Apply all 4 input combinations ----
+ $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
+ A = 0; B = 0; #10;
+ A = 0; B = 1; #10;
+ A = 1; B = 0; #10;
+ A = 1; B = 1; #10;
+ #10 $finish;
+ end
+endmodule
+```
 
 
 
@@ -85,6 +116,7 @@ and successfully implemented using Verilog HDL.
 
 ## OUTPUT
 
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-03 at 11 44 00 PM" src="https://github.com/user-attachments/assets/06449c22-7d4c-4944-a1a9-6f79f190c8e8" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
